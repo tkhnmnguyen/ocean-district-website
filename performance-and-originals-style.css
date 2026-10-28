@@ -1,0 +1,27 @@
+.body {
+    background-color: #000000;
+    color: white;
+    font-family: "TechnicLite", serif;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.title {
+    margin: 3rem
+}
+
+.canvas {
+    border: 5px white solid;
+    margin: 1rem;
+    display: block;
+    align-self: center;
+    max-width: 100%;
+    border-radius: 1rem;
+}
+
+.controls {
+    width: 50rem;
+    background-color: white;
+    border-radius: 1rem;
+}

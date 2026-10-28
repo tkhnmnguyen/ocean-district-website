@@ -164,6 +164,19 @@ html::-webkit-scrollbar {
 .btn-close {
     padding: 3rem;
 }
+.link:link, .link:visited, .link:active {
+    color: white;
+    text-decoration: none;
+}
+.link {
+    font-size: 1.2rem;
+    padding: 1rem;
+}
+.link:hover {
+    cursor: pointer;
+    font-size: 1.5rem;
+    transition: ease-in-out 0.1s;
+}
 
 
 /* footer */
@@ -200,6 +213,10 @@ html::-webkit-scrollbar {
     cursor: pointer;
     transform: scale(1.5);
     transition: transform 0.1s ease-in-out 0.1s;
+}
+.email:link, .email:visited, .email:active {
+    color: white;
+    text-decoration: none;
 }
 .email-address:hover {
     transform: scale(1.2);
