@@ -53,6 +53,12 @@ html::-webkit-scrollbar {
     border: 1px solid white;
     font-family: "TechnicBold", serif;
     padding: 1.5rem 1rem 1rem 1rem;
+    background-color: #000000;
+}
+.profile:hover {
+    transform: scale(1.1);
+    cursor: pointer;
+    transition: ease-in-out 0.1s;
 }
 .container-fluid-profile {
     min-width: 0;
@@ -103,6 +109,10 @@ html::-webkit-scrollbar {
     margin: auto;
     padding: 1rem 1rem 1.5rem 1rem; /* top right bottom left */
     max-width: 100%;
+}
+.logo:hover {
+    transform: scale(1.2);
+    transition: linear 0.1s;
 }
 
 
@@ -175,10 +185,13 @@ html::-webkit-scrollbar {
 }
 .youtube:hover, .instagram:hover, .tiktok:hover {
     cursor: pointer;
-    transform: scale(1.2);
+    transform: scale(1.5);
     transition: transform 0.1s ease-in-out 0.1s;
 }
-
+.email-address:hover {
+    transform: scale(1.2);
+    transition: ease-in-out 0.1s;
+}
 
 .btn-music {
     display: block;
