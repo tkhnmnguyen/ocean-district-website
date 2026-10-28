@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ocean District</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- header container -->
+<div class="container-fluid-middle text-white">
+  <div class="container">
+    <button class="btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight">
+      <img class="hamburger-button" src="images/hamburger.png" alt="hamburger" id="hamburger">
+    </button>
+  </div>
+  <aside> <!-- offcanvas -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasRight" aria-labelledby="offcanvasRightLabel">
+      <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="offcanvasRightLabel"></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close" data-bs-theme="dark"></button>
+      </div>
+      <div class="offcanvas-body">
+        Content for the offcanvas goes here. You can place just about any Bootstrap component or custom elements here.
+      </div>
+    </div>
+  </aside>
+</div>
+<div class="container-fluid-top text-white">
+  <div class="container-fluid justify-content-center">
+    <section id="carousel-images">
+      <div id="carouselElement" class="carousel slide carousel-fade" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img src="images/iceland%20waterfall.jpeg" class="d-block w-100" alt="...">
+          </div>
+          <div class="carousel-item">
+            <img src="images/water%20tower.jpeg" class="d-block w-100" alt="...">
+          </div>
+          <div class="carousel-item">
+            <img src="images/cornwall.jpeg" class="d-block w-100" alt="...">
+          </div>
+        </div>
+<!--        <button class="carousel-control-prev" type="button" data-bs-target="#carouselElement" data-bs-slide="prev">-->
+<!--          <span class="carousel-control-prev-icon" aria-hidden="true"></span>-->
+<!--          <span class="visually-hidden">Previous</span>-->
+<!--        </button>-->
+<!--        <button class="carousel-control-next" type="button" data-bs-target="#carouselElement" data-bs-slide="next">-->
+<!--          <span class="carousel-control-next-icon" aria-hidden="true"></span>-->
+<!--          <span class="visually-hidden">Next</span>-->
+<!--        </button>-->
+      </div>
+    </section>
+  </div>
+  <br>
+</div>
+
+<div class="container-fluid-middle text-white">
+  <div id="text" class="header">
+    <h1 class="text-center">
+      We're Ocean District.
+    </h1>
+  </div>
+  <div id="main-body" class="text row align-items-center">
+    <p class="text-center col">
+      Who are we? A hard rock band from Linton, Cambridge. A group of five young people trying to spread the love for rock music from the likes of Queen
+      to Black Sabbath to Mötley Crüe. At the moment, we play covers but stay connected on our social media pages for new originals.
+    </p>
+  </div>
+  <img src="images/file.svg" class="logo">
+  <br>
+  <p1 class="text">Here how we sound!</p1>
+  <audio controls class="btn-music">
+    <source src="images/hendstock%202025%20hammer%20to%20fall.mp3" type="audio/mp3">
+  </audio>
+  <div class="row align-items-start text-center">
+    <div class="col m-2 p-1 profile">
+      <p1>Hello</p1>
+    </div>
+    <div class="col m-2 p-1 profile">
+      <p1>Hello</p1>
+    </div>
+    <div class="col m-2 p-1 profile">
+      <p1>Hello</p1>
+    </div>
+    <div class="col m-2 p-1 profile">
+      <p1>Hello</p1>
+    </div>
+    <div class="col m-2 p-1 profile">
+      <p1>Hello</p1>
+    </div>
+  </div>
+</div>
+
+<!-- footer -->
+<footer class="footer text-center">
+  <div class="socials row align-items-start">
+    <div class="col">
+      <p1>Instagram</p1>
+      <br>
+      <a href="https://www.youtube.com/@ocean-district"><img src="images/instagram.png" class="instagram" alt=""></a>
+    </div>
+    <div class="col">
+      <p1>YouTube</p1>
+      <br>
+        <a href="https://www.youtube.com/@ocean-district"><img src="images/youtube.png" class="youtube" alt=""></a>
+    </div>
+    <div class="col">
+      <p1>TikTok</p1>
+      <br>
+      <a href="https://www.youtube.com/@ocean-district"><img src="images/tiktok.png" class="tiktok" alt=""></a>
+    </div>
+    <div class="col">
+      <p1>Email</p1>
+      <br>
+      <address>
+        <a href="mailto:oceandistrict085@gmail.com" class="email">oceandistrict085@gmail.com</a>
+      </address>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>

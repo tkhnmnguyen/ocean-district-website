@@ -1,0 +1,181 @@
+.scrollbar-hide {
+    -webkit-scrollbar {
+        display: none;
+    }
+
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+
+    overflow: hidden;
+}
+html {
+    scrollbar-width: none;
+}
+html::-webkit-scrollbar {
+    display: none;
+}
+
+.left, .right {
+    float: left;
+    width: 20%;
+}
+.main {
+    float: left;
+    width: 60%;
+}
+@media screen and (max-width: 800px) {
+    .left, .main, .right {
+        width: 100%;
+    }
+}
+
+
+/* containers */
+.container-fluid-top {
+    background-image: linear-gradient(to top, #000000, #141414);
+    box-sizing: border-box;
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+}
+.container-fluid-middle {
+    background-color: #000000;
+    display: grid;
+    grid-template-rows: auto 1fr;
+}
+.container-fluid {
+    min-width: 0;
+    height: auto;
+    object-fit: contain;
+    max-width: 100%;
+}
+.profile {
+    background: white;
+    color: black;
+    border: 1px solid black;
+}
+
+
+/* image carousel */
+.carousel-item {
+    display: block;
+    max-height: 50rem;
+    padding: 1.5rem 1rem 1rem;
+    opacity: 1;
+}
+.carousel-control-prev-icon, .carousel-control-next-icon {
+    width: 2rem;
+    height: 2rem;
+}
+
+
+/* text */
+.text {
+    font-family: "TechnicLite";
+    font-size: 1.5rem;
+    width: 100%;
+    max-width: 42%;
+    margin: 0 auto;
+    justify-content: center;
+    text-align: center;
+}
+.header {
+    font-family: "TechnicBold";
+    font-size: 3rem;
+    padding-top: 2rem;
+}
+.email {
+    font-family: "TechnicLite";
+}
+
+
+/* logo */
+.logo {
+    width: 40rem;
+    height: auto;
+    display: block;
+    margin: auto;
+    padding: 1rem;
+    max-width: 100%;
+    padding-bottom: 1.5rem;
+}
+
+
+/* hamburger button */
+.btn {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 3rem;
+    z-index: 1000;
+    transition: transform 0.2s ease;
+}
+.btn:hover {
+    cursor: pointer;
+    transform: scale(1.5);
+}
+.btn:focus:not(:focus-visible) {
+    outline: none;
+    box-shadow: none;
+    border: none;
+}
+.hamburger-button {
+    width: 3rem;
+    height: 3rem;
+}
+
+
+/* offcanvas */
+.offcanvas-body, .offcanvas-header {
+    background-color: #141414;
+    color: white;
+}
+.offcanvas-body, .offcanvas-title {
+    font-family: "TechnicLite";
+}
+.btn-close {
+    padding: 3rem;
+}
+
+
+/* footer */
+.footer {
+    position: relative;
+    width: 100%;
+    bottom: 0;
+    color: white;
+    grid-row-start: 2;
+    grid-row-end: 3;
+    background-color: #141414;
+}
+.socials {
+    padding: 2.5rem;
+    padding-top: 3rem;
+    font-family: "TechnicBold";
+    font-size: 1rem;
+}
+.youtube, .instagram {
+    width: 3rem;
+    height: 3rem;
+    padding: 0.3rem;
+}
+.tiktok {
+    padding: 0.6rem;
+    width: 3rem;
+    height: 3rem;
+}
+.instagram {
+    width: 3rem;
+    height: 3rem;
+    padding: 0.5rem;
+}
+.youtube:hover, .instagram:hover, .tiktok:hover {
+    cursor: pointer;
+    transform: scale(1.2);
+    transition: transform 0.1s ease-in-out 0.1s;
+}
+
+
+.btn-music {
+    display: block;
+    margin: auto;
+}
