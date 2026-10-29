@@ -5,24 +5,130 @@ window.onload = function(){
     canvas.width = 1000;
     canvas.height = 500;
     const{width: WIDTH, height: HEIGHT} = canvas;
+
+    const playBtn = document.getElementById('play');
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
+    const seek = document.getElementById('seek');
+    const volume = document.getElementById('volume');
+    const timeLabel = document.getElementById('time');
+    const currentTrack = document.getElementById('now-playing');
+    const playlist = document.getElementById('playlist');
+
     const context = new AudioContext();
+    const gain = context.createGain();
+    gain.connect(context.destination);
+
+    let i = 0;
     let currentAudio = null;
     let currentAnalyser = null;
     let dataArray = null;
     let rafID = null;
+    let dragging = false;
 
     const analysers = new Map();
-    audios.forEach(audio => {
+    audios.forEach(((audio, n) => {
         const analyser = context.createAnalyser();
         analyser.fftSize = 512;
         const source = context.createMediaElementSource(audio);
         source.connect(analyser);
-        analyser.connect(context.destination);
+        analyser.connect(gain);
+        // analyser.connect(context.destination);
         analysers.set(audio, analyser);
-        audio.addEventListener('play', () => onPlay(audio));
-        audio.addEventListener('pause', () => onStop(audio));
-        audio.addEventListener('ended', () => onStop(audio));
-    })
+
+        audio.addEventListener('play', () => {
+            i = n;
+            playBtn.textContent = '⏸';
+            updatePlaylist();
+            onPlay(audio);
+        });
+
+        audio.addEventListener('pause', () => {
+            if (n === i) playBtn.textContent = '▶';
+            onStop(audio);
+        });
+
+        audio.addEventListener('ended', () => {
+            onStop(audio);
+            selectTrack(i + 1);
+        });
+
+        audio.addEventListener('timeupdate', () => {
+            if (n === i) updateTime();
+        });
+
+        audio.addEventListener('loadedmetadata', () => {
+            if (n === i) updateTime();
+        });
+
+        const li = document.createElement('li');
+        li.textContent = audio.dataset.title || audio.getAttribute('src')
+        li.addEventListener('click', () => selectTrack(n));
+        playlist.appendChild(li);
+    }));
+
+    function selectTrack(i, autoplay = true) {
+        i = (i + audios.length) % audios.length;
+        audios.forEach((a, n) => {
+            if (n !== i) {
+                a.pause();
+                a.currentTime = 0;
+            }
+        });
+        if (autoplay) audios[i].play().catch(() => {});
+        updatePlaylist();
+        updateTime();
+    }
+
+    playBtn.onclick = () => {
+        const a = audios[i];
+        a.paused ? a.play().catch(() => {}) : a.pause();
+    };
+    nextBtn.onclick = () => selectTrack(i + 1, !audios[i].paused);
+    prevBtn.onclick = () => {
+        if (audios[i].currentTime > 3) audios[i].currentTime = 0;
+        else selectTrack(i - 1, !audios[i].paused);
+    };
+
+    seek.addEventListener('pointerdown', () => {
+        dragging = true;
+    });
+    seek.addEventListener('pointerup', () => {
+        dragging = false;
+    });
+    seek.addEventListener('input', () => {
+        const a = audios[i];
+        if (isFinite(a.duration)) a.currentTime = (seek.value / seek.max) * a.duration;
+        seek.style.setProperty('--progress', (seek.value / seek.max) * 100 + '%');
+    });
+    volume.addEventListener('input', () => {
+        gain.gain.value = parseFloat(volume.value);
+    });
+
+    const fmt = s => isFinite(s)
+        ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
+        : '0:00';
+
+    function updateTime() {
+        const a = audios[i];
+        timeLabel.textContent = `${fmt(a.currentTime)} / ${fmt(a.duration)}`;
+        if (!dragging && isFinite(a.duration)) {
+            seek.value = (a.currentTime / a.duration) * seek.max;
+        }
+        seek.style.setProperty('--progress', (seek.value / seek.max) * 100 + '%');
+    }
+
+    function updatePlaylist() {
+        if (audios[i].getAttribute('class') === 'original') {
+            currentTrack.textContent = 'Our Original: ' + playlist.children[i].textContent;
+        } else {
+            currentTrack.textContent = 'Song: ' + playlist.children[i].textContent;
+        }
+        [...playlist.children].forEach((li, n) => {
+            // li.style.fontWeight = n === i ? 'bold' : 'normal';
+            li.classList.toggle('active', n === i);
+        });
+    }
 
     function onPlay(audio) {
         context.resume().then(r => {});
@@ -59,7 +165,9 @@ window.onload = function(){
         for (let i = 0; i < usableBins; i++) {
             const barHeight = (dataArray[i] / 255) * HEIGHT;
             const t = i / usableBins;
-            ctx.fillStyle = `rgb(${Math.min(255, dataArray[i] + 25 * t)}, ${250 * t}, 50)`;
+            // ctx.fillStyle = `rgba(${Math.min(255, dataArray[i] + 25 * t)}, ${250 * t}, 50, 0.25)`;
+            const level = dataArray[i] / 255;
+            ctx.fillStyle = `rgba(255, ${70 + 150 * level}, 0, ${0.6 + 0.4 * level})`;
             ctx.fillRect(i * (barWidth + gap), HEIGHT - barHeight, barWidth, barHeight);
     }
 
