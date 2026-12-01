@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Our Performances & Originals</title>
+    <link rel="icon" type="image/x-icon" href="../static/images/logo-no-background.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="../static/styles/performance-and-originals-style.css">
+</head>
+<body class="body text-center">
+<h1 style="margin: 3rem; font-family: 'TechnicBold', serif;">Our Performances & Originals</h1>
+<audio src="../static/images/hendstock-2025-hammer-to-fall.mp3" data-title="Hammer to Fall"></audio>
+<audio src="../static/images/death-on-two-legs.mp3" data-title="Death On Two Legs"></audio>
+<audio src="../static/images/39.mp3" data-title="'39"></audio>
+<audio src="../static/images/dont-stop-me-now.mp3" data-title="Don't Stop Me Now"></audio>
+<audio src="../static/images/purple-haze.mp3" data-title="Purple Haze"></audio>
+<audio src="../static/images/keep-yourself-alive.mp3" data-title="Keep Yourself ALive"></audio>
+<audio src="../static/images/tie-your-mother-down.mp3" data-title="Tie Your Mother Down"></audio>
+<audio src="../static/images/devil-eyes.mp3" data-title="Devil Eyes" class="original"></audio>
+
+<div id="player" class="text-center player">
+    <div id="now-playing">Song: -</div>
+    <canvas id="canvas" class="canvas d-block mx-auto mw-100" width="1000" height="500"></canvas>
+
+    <input type="range" id="seek" min="0" max="1000" value="0">
+    <span id="time">0:00 / 0:00</span>
+
+    <button id="prev">⏮</button>
+    <button id="play">▶</button>
+    <button id="next">⏭</button>
+
+    <div class="volume-wrap">
+        <input type="range" id="volume" min="0" max="1" step="0.01" value="1">
+        <span id="volume-percentage">100%</span>
+    </div>
+
+    <ol id="playlist"></ol>
+</div>
+<div style="width: 100%" class="mt-4">
+    <image>
+        <a href="main.html"><img src="../static/images/logo.svg" class="logo" alt="logo"></a>
+    </image>
+    <!-- footer -->
+    <footer class="footer text-center mt-5">
+        <div class="socials row align-items-start">
+            <div class="col">
+                <p>Instagram</p>
+                <br>
+                <a href="https://www.instagram.com/ocean_district_forreal?igsh=bmRoemRiMmM3NXYx" target="_blank" rel="noopener noreferrer"><img src="../static/images/instagram.png" class="instagram" alt=""></a>
+            </div>
+            <div class="col">
+                <p>YouTube</p>
+                <br>
+                <a href="https://www.youtube.com/@ocean-district" target="_blank" rel="noopener noreferrer"><img src="../static/images/youtube.png" class="youtube" alt=""></a>
+            </div>
+            <div class="col">
+                <p>TikTok</p>
+                <br>
+                <a href="#"><img src="../static/images/tiktok.png" class="tiktok" alt=""></a>
+            </div>
+            <div class="col">
+                <p>Email</p>
+                <br>
+                <address class="email-address">
+                    <a href="mailto:oceandistrict085@gmail.com" class="email">oceandistrict085@gmail.com</a>
+                </address>
+            </div>
+        </div>
+        <div class="socials">
+            <p>&#169 Copyright 2026 Ocean District</p>
+        </div>
+    </footer>
+</div>
+</body>
+<script src="../static/scripts/performance-and-originals-js.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</html>

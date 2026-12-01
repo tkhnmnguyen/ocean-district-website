@@ -1,0 +1,161 @@
+.scrollbar-hide {
+    -webkit-scrollbar {
+        display: none;
+    }
+
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+
+    overflow: hidden;
+}
+html {
+    scrollbar-width: none;
+}
+html::-webkit-scrollbar {
+    display: none;
+}
+
+.left, .right {
+    float: left;
+    width: 20%;
+}
+.main {
+    float: left;
+    width: 60%;
+}
+@media screen and (max-width: 800px) {
+    .left, .main, .right {
+        width: 100%;
+    }
+}
+
+/* containers */
+.container-fluid-middle {
+    background-color: #000000;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    font-family: "TechnicBold", serif;
+}
+.container-fluid {
+    min-width: 0;
+    height: auto;
+    max-width: 100%;
+}
+.profile {
+    color: white;
+    border: 1px solid white;
+    font-family: "TechnicBold", serif;
+    padding: 1.5rem 1rem 1rem 1rem;
+    background-color: #000000;
+}
+.profile:hover {
+    transform: scale(1.1);
+    cursor: pointer;
+    transition: ease-in-out 0.1s;
+}
+.container-fluid-profile {
+    min-width: 0;
+    height: auto;
+    max-width: 100%;
+    justify-content: center;
+}
+
+/* text */
+.text {
+    font-family: "TechnicLite", serif;
+    font-size: 1.5rem;
+    width: 100%;
+    max-width: 42%;
+    margin: 0 auto;
+    justify-content: center;
+    text-align: center;
+}
+.email {
+    font-family: "TechnicLite", serif;
+}
+
+
+/* logo */
+.logo {
+    width: 40rem;
+    height: auto;
+    display: block;
+    margin: auto;
+    padding: 1rem 1rem 1.5rem 1rem; /* top right bottom left */
+    max-width: 100%;
+}
+.logo:hover {
+    transform: scale(1.2);
+    transition: linear 0.1s;
+}
+
+
+/* hamburger button */
+.btn {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 3rem;
+    z-index: 1000;
+    transition: transform 0.2s ease;
+}
+.btn:hover {
+    cursor: pointer;
+    transform: scale(1.5);
+}
+.btn:focus:not(:focus-visible) {
+    outline: none;
+    box-shadow: none;
+    border: none;
+}
+.hamburger-button {
+    width: 3rem;
+    height: 3rem;
+}
+
+/* footer */
+.footer {
+    position: relative;
+    width: 100%;
+    bottom: 0;
+    color: white;
+    background-color: #141414;
+}
+.socials {
+    padding: 3rem 2.5rem 2.5rem 2.5rem;
+    font-family: "TechnicBold", serif;
+    font-size: 1rem;
+}
+.youtube, .instagram {
+    width: 3rem;
+    height: 3rem;
+    padding: 0.3rem;
+}
+.tiktok {
+    padding: 0.6rem;
+    width: 3rem;
+    height: 3rem;
+}
+.instagram {
+    width: 3rem;
+    height: 3rem;
+    padding: 0.5rem;
+}
+.youtube:hover, .instagram:hover, .tiktok:hover {
+    cursor: pointer;
+    transform: scale(1.5);
+    transition: transform 0.1s ease-in-out 0.1s;
+}
+.email:link, .email:visited, .email:active {
+    color: white;
+    text-decoration: none;
+}
+.email-address:hover {
+    transform: scale(1.2);
+    transition: ease-in-out 0.1s;
+}
+
+.btn-music {
+    display: block;
+    margin: auto;
+}
